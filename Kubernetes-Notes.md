@@ -18,6 +18,11 @@ Nodes represent the physical machines that form your [Kubernetes cluster](https:
 
 [Pods](https://kubernetes.io/docs/concepts/workloads/pods) are the fundamental compute unit in Kubernetes. A Pod is analogous to a container but with some key differences. Pods can contain multiple containers, each of which share a context. The entire Pod will always be scheduled onto the same node. The containers within a Pod are tightly coupled so you should create a new Pod for each distinct part of your application, such as its API and database.
 
+6. Services
+
+[Kubernetes Services](https://spacelift.io/blog/kubernetes-service) are used to expose Pods to the network. They allow defined access to Pods either within your cluster or externally.
+
+
 # Helm Chart Notes
 
 Helm chart file structure
