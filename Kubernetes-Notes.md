@@ -24,9 +24,34 @@ Helm chart file structure
 
 ![Screenshot from 2025-02-16 13-15-47](https://github.com/user-attachments/assets/76063180-2229-49f5-8586-439897f06371)
 
+## Chart.yaml
+
+The Chart.yaml file is required for a chart. 
+Chart.yaml contains metadata about the chart itself: its name, the chart version, a description, and similar details. In Helm 3 it can contain dependencies as well.
+
+## values.yaml
+
+values.yaml contains configuration settings for the chart. This typically includes things like the image repository to pull from, where you want data to be stored, and how to make the service accessible.
+
+## Chart Dependencies
+
+In Helm, one chart may depend on any number of other charts. These dependencies can be dynamically linked using the dependencies field in Chart.yaml or brought in to the charts/ directory and managed manually.
+
+
+## Templates and Values
+
+All template files are stored in a chart's templates/ folder. When Helm renders the charts, it will pass every file in that directory through the template engine.
+
+Values for the templates are supplied two ways:
+
+- Chart developers may supply a file called values.yaml inside of a chart. This file can contain default values.
+- Chart users may supply a YAML file that contains values. This can be provided on the command line with helm install.
+
 
 
 # Credits
 [https://spacelift.io/blog/kubernetes-tutorial](https://spacelift.io/blog/kubernetes-tutorial)
 
 [https://helm.sh/docs/topics/charts/](https://helm.sh/docs/topics/charts/)
+
+https://stackoverflow.com/questions/65658218/helm-chart-yaml-and-values-yaml
